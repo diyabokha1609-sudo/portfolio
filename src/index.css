@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --font-editorial: "Syne", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-void: #030306;
+  --color-navy: #070B18;
+  --color-navy-soft: #0C1226;
+  --color-electric-purple: #A855F7;
+  --color-electric-violet: #7C3AED;
+  --color-electric-blue: #38BDF8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #030306;
+    color: #F4F5FA;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #030306;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  *:focus-visible {
+    outline: 2px solid #A855F7;
+    outline-offset: 3px;
+  }
+}
+
+/* Hide default cursor only when custom pointer is active on desktop */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea {
+    cursor: none;
+  }
+}
+
+/* Ultra-subtle cinema grain overlay for luxury texture */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Fine architectural grid fading out at edges */
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 72% 64% at 50% 42%, #000 18%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 64% at 50% 42%, #000 18%, transparent 100%);
+}
+
+/* Midnight navy section wash */
+.section-navy {
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(124, 58, 237, 0.14), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 88% 100%, rgba(56, 189, 248, 0.11), transparent 65%),
+    linear-gradient(180deg, #04060E 0%, #070B1A 50%, #04060E 100%);
+}
+
+.section-obsidian {
+  background:
+    radial-gradient(ellipse 55% 45% at 85% 15%, rgba(168, 85, 247, 0.11), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 10% 85%, rgba(59, 130, 246, 0.08), transparent 65%),
+    #030306;
+}
+
+/* Luxury glass panel */
+.lux-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0.018) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 24px 60px -28px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Electric gradient text */
+.grad-text {
+  background: linear-gradient(108deg, #E9D5FF 0%, #A855F7 36%, #7C3AED 62%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grad-text-vivid {
+  background: linear-gradient(96deg, #C084FC 0%, #818CF8 48%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Slow living aurora drift */
+@keyframes aurora-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(32px, -24px, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-24px, 18px, 0) scale(0.96);
+  }
+}
+
+.aurora-drift-a {
+  animation: aurora-float 16s ease-in-out infinite;
+}
+
+.aurora-drift-b {
+  animation: aurora-float 21s ease-in-out infinite reverse;
+}
+
+/* Sculptural CSS 3D object spin */
+@keyframes orb-rotate {
+  0% { transform: rotateX(62deg) rotateZ(0deg); }
+  100% { transform: rotateX(62deg) rotateZ(360deg); }
+}
+
+@keyframes orb-rotate-rev {
+  0% { transform: rotateY(58deg) rotateX(18deg) rotateZ(360deg); }
+  100% { transform: rotateY(58deg) rotateX(18deg) rotateZ(0deg); }
+}
+
+.ring-spin {
+  animation: orb-rotate 22s linear infinite;
+}
+
+.ring-spin-rev {
+  animation: orb-rotate-rev 28s linear infinite;
+}
+
+/* Subtle horizontal marquee for futuristic upcoming banner */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+/* Hairline glowing section divider */
+.glow-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(168, 85, 247, 0.45) 30%,
+    rgba(56, 189, 248, 0.45) 70%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .aurora-drift-a,
+  .aurora-drift-b,
+  .ring-spin,
+  .ring-spin-rev,
+  .marquee-track {
+    animation: none;
+  }
+}
