@@ -1,111 +1,86 @@
 import { motion } from 'framer-motion';
-import { Code2, Sparkles } from 'lucide-react';
 import SectionHeader from './SectionHeader';
+import TiltCard from './TiltCard';
 import TechIcon from './TechIcon';
-import { CORE_SKILLS, LEARNING_TECHNOLOGIES } from '../data/portfolio';
+import { SKILLS } from '../data/portfolio';
 
 export default function Skills() {
   return (
-    <section
-      id="skills"
-      className="relative border-y border-purple-500/10 bg-white/40 py-24 dark:border-purple-400/10 dark:bg-[#0B0B12]/70 sm:py-32"
-    >
-      <div
-        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[26rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/[0.08] blur-[120px] dark:bg-purple-600/[0.12]"
-        aria-hidden="true"
-      />
+    <section id="skills" className="section-obsidian relative overflow-hidden py-28 sm:py-36">
+      <div className="glow-divider absolute top-0 left-0" aria-hidden="true" />
 
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-14 left-6 select-none font-editorial text-[9rem] font-extrabold leading-none tracking-tighter text-white/[0.025] sm:text-[15rem]"
+      >
+        03
+      </span>
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeader
-          eyebrow="Tech Stack"
-          title="Skills & Technologies"
-          subtitle="Core programming and web technologies I am developing, clearly separated from emerging areas I am actively learning."
+          indexLabel="03"
+          eyebrow="Capabilities"
+          title={
+            <>
+              Core <span className="grad-text">Skills</span>
+            </>
+          }
+          subtitle="Focused foundations in web structure, programming logic, relational data, and interactive scripting."
+          align="center"
         />
 
-        {/* Core Skills Group */}
-        <div className="mt-14">
-          <div className="mb-5 flex items-center gap-2.5">
-            <Code2 className="h-4 w-4 text-purple-600 dark:text-purple-400" />
-            <h3 className="font-display text-lg font-semibold text-[#111118] dark:text-[#F4F3F8]">
-              Programming &amp; Web Skills
-            </h3>
-            <span className="h-px flex-1 bg-gradient-to-r from-purple-500/30 to-transparent" />
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CORE_SKILLS.map((skill, idx) => (
-              <motion.article
-                key={skill.name}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative rounded-3xl bg-gradient-to-br from-purple-500/20 via-transparent to-fuchsia-500/20 p-[1px] transition-all duration-300 hover:-translate-y-1 hover:from-purple-500/60 hover:via-violet-500/35 hover:to-fuchsia-500/60"
+        {/* Interactive 3D Tilt Spotlight Grid */}
+        <div className="mt-16 grid gap-6 sm:grid-cols-2">
+          {SKILLS.map((skill, idx) => (
+            <motion.div
+              key={skill.id}
+              initial={{ opacity: 0, y: 26 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <TiltCard
+                glowColor={skill.glow}
+                maxTilt={7}
+                className="lux-glass h-full rounded-[2rem] p-8 transition-colors duration-300 hover:border-purple-400/40 sm:p-10"
               >
-                <div className="glass-card flex h-full flex-col rounded-[calc(1.5rem-1px)] p-6">
-                  <div className="mb-4 flex items-center justify-between gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-500/20 bg-purple-500/10 text-purple-700 transition-colors group-hover:bg-purple-600 group-hover:text-white dark:border-purple-400/25 dark:bg-purple-500/15 dark:text-purple-300">
-                      <TechIcon iconKey={skill.iconKey} className="h-6 w-6" />
+                {/* Top Meta Row */}
+                <div className="flex items-start justify-between gap-4">
+                  <div
+                    className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${skill.accent} p-[1.5px] shadow-[0_12px_32px_-8px_rgba(124,58,237,0.55)]`}
+                  >
+                    <div className="flex h-full w-full items-center justify-center rounded-[calc(1rem-1.5px)] bg-[#060914]/90 text-white transition-transform duration-300 group-hover:scale-105">
+                      <TechIcon iconKey={skill.id} className="h-7 w-7" />
                     </div>
-                    <span className="rounded-full border border-purple-500/20 bg-purple-500/[0.06] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-purple-700 dark:border-purple-400/20 dark:text-purple-300">
-                      {skill.category}
-                    </span>
                   </div>
 
-                  <h4 className="font-display text-xl font-semibold text-[#111118] dark:text-[#F4F3F8]">
+                  <span className="font-mono text-xs tracking-[0.2em] text-slate-500 transition-colors group-hover:text-sky-400">
+                    {skill.index}
+                  </span>
+                </div>
+
+                {/* Title & Editorial Subtitle */}
+                <div className="mt-9">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-purple-300/80">
+                    {skill.domain}
+                  </p>
+                  <h3 className="mt-2 font-editorial text-3xl font-bold tracking-tight text-white sm:text-4xl">
                     {skill.name}
-                  </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-                    {skill.description}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+                    {skill.tagline}
                   </p>
                 </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
 
-        {/* Currently Learning Group */}
-        <div className="mt-14">
-          <div className="mb-5 flex items-center gap-2.5">
-            <Sparkles className="h-4 w-4 text-fuchsia-600 dark:text-fuchsia-400" />
-            <h3 className="font-display text-lg font-semibold text-[#111118] dark:text-[#F4F3F8]">
-              Currently Learning
-            </h3>
-            <span className="h-px flex-1 bg-gradient-to-r from-fuchsia-500/35 to-transparent" />
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2">
-            {LEARNING_TECHNOLOGIES.map((item, idx) => (
-              <motion.article
-                key={item.name}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.48, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative rounded-3xl bg-gradient-to-r from-purple-600/35 via-violet-500/25 to-fuchsia-600/35 p-[1.25px] transition-transform duration-300 hover:-translate-y-1"
-              >
-                <div className="flex h-full items-start gap-5 rounded-[calc(1.5rem-1.25px)] bg-white/95 p-6 backdrop-blur-xl dark:bg-[#10101A]/95 sm:p-7">
-                  <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white shadow-[0_8px_22px_-6px_rgba(147,51,234,0.65)]">
-                    <TechIcon iconKey={item.iconKey} className="h-6 w-6" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <h4 className="font-display text-xl font-semibold text-[#111118] dark:text-[#F4F3F8]">
-                        {item.name}
-                      </h4>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-600/15 px-3 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-purple-700 ring-1 ring-purple-500/25 dark:bg-purple-500/20 dark:text-purple-200">
-                        <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-500 dark:bg-fuchsia-400" />
-                        {item.badge}
-                      </span>
-                    </div>
-                    <p className="mt-2.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-                      {item.description}
-                    </p>
-                  </div>
+                {/* Animated Bottom Laser Line */}
+                <div className="mt-8 h-px w-full overflow-hidden bg-white/[0.08]">
+                  <div
+                    className={`h-full w-0 bg-gradient-to-r ${skill.accent} transition-all duration-500 group-hover:w-full`}
+                  />
                 </div>
-              </motion.article>
-            ))}
-          </div>
+              </TiltCard>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

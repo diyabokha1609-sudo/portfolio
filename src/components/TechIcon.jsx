@@ -1,9 +1,8 @@
-import { BrainCircuit, Cpu } from 'lucide-react';
-
 /**
- * Clean, consistent vector icons for skills and learning technologies.
+ * Crisp futuristic vector icons for Diya's four core skills:
+ * HTML, Python, SQL, and JavaScript.
  */
-export default function TechIcon({ iconKey, className = 'h-6 w-6' }) {
+export default function TechIcon({ iconKey, className = 'h-7 w-7' }) {
   switch (iconKey) {
     case 'html':
       return (
@@ -11,58 +10,13 @@ export default function TechIcon({ iconKey, className = 'h-6 w-6' }) {
           <path
             d="M4 3l1.45 16.2L12 21l6.55-1.8L20 3H4z"
             stroke="currentColor"
-            strokeWidth="1.6"
+            strokeWidth="1.5"
             strokeLinejoin="round"
           />
           <path
             d="M16.2 7.4H7.9l.35 3.6h7.6l-.55 5.6L12 17.6l-3.3-1-.2-2.2"
             stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    case 'css':
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
-          <path
-            d="M4 3l1.45 16.2L12 21l6.55-1.8L20 3H4z"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M7.6 7.4h8.8l-.6 3.5H9.2m6.3 0l-.55 5.6L12 17.6l-3.2-.95-.2-2.1"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    case 'javascript':
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
-          <rect
-            x="3.5"
-            y="3.5"
-            width="17"
-            height="17"
-            rx="3.5"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          />
-          <path
-            d="M11.2 10.5v4.6a1.9 1.9 0 01-3.3 1.3"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          <path
-            d="M17.2 11.4c-.35-.65-1-.9-1.75-.9-1 0-1.7.5-1.7 1.3 0 .85.75 1.15 1.7 1.4 1 .25 1.85.6 1.85 1.6 0 1.05-.9 1.65-2.05 1.65-.95 0-1.75-.35-2.15-1.1"
-            stroke="currentColor"
-            strokeWidth="1.6"
+            strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -90,23 +44,46 @@ export default function TechIcon({ iconKey, className = 'h-6 w-6' }) {
     case 'sql':
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
-          <ellipse cx="12" cy="6.2" rx="7" ry="2.8" stroke="currentColor" strokeWidth="1.6" />
+          <ellipse cx="12" cy="6.2" rx="7" ry="2.8" stroke="currentColor" strokeWidth="1.5" />
           <path
             d="M5 6.2v5.6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6.2"
             stroke="currentColor"
-            strokeWidth="1.6"
+            strokeWidth="1.5"
           />
           <path
             d="M5 11.8v5.8c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-5.8"
             stroke="currentColor"
-            strokeWidth="1.6"
+            strokeWidth="1.5"
           />
         </svg>
       );
-    case 'ml':
-      return <Cpu className={className} strokeWidth={1.6} aria-hidden="true" />;
-    case 'ai':
+    case 'javascript':
     default:
-      return <BrainCircuit className={className} strokeWidth={1.6} aria-hidden="true" />;
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
+          <rect
+            x="3.5"
+            y="3.5"
+            width="17"
+            height="17"
+            rx="3.5"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M11.2 10.5v4.6a1.9 1.9 0 01-3.3 1.3"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M17.2 11.4c-.35-.65-1-.9-1.75-.9-1 0-1.7.5-1.7 1.3 0 .85.75 1.15 1.7 1.4 1 .25 1.85.6 1.85 1.6 0 1.05-.9 1.65-2.05 1.65-.95 0-1.75-.35-2.15-1.1"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
   }
 }

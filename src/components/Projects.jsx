@@ -1,90 +1,53 @@
 import { motion } from 'framer-motion';
-import { Mail } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import ProjectCard from './ProjectCard';
+import MagneticButton from './MagneticButton';
 import { PROJECTS } from '../data/portfolio';
 
-function BuildingIllustration() {
-  return (
-    <svg
-      viewBox="0 0 240 150"
-      className="mx-auto mb-7 h-32 w-auto sm:h-36"
-      fill="none"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="screenGrad" x1="20" y1="20" x2="220" y2="130" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#9333EA" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#C026D3" stopOpacity="0.12" />
-        </linearGradient>
-        <linearGradient id="strokeGrad" x1="0" y1="0" x2="240" y2="150" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#A855F7" />
-          <stop offset="100%" stopColor="#E879F9" />
-        </linearGradient>
-      </defs>
-
-      {/* Soft back aura */}
-      <ellipse cx="120" cy="78" rx="88" ry="44" fill="#9333EA" fillOpacity="0.14" />
-
-      {/* Main editor window */}
-      <rect
-        x="42"
-        y="22"
-        width="156"
-        height="102"
-        rx="14"
-        fill="url(#screenGrad)"
-        stroke="url(#strokeGrad)"
-        strokeOpacity="0.65"
-        strokeWidth="1.5"
-      />
-      {/* Title bar */}
-      <line x1="42" y1="42" x2="198" y2="42" stroke="#A855F7" strokeOpacity="0.3" strokeWidth="1" />
-      <circle cx="57" cy="32" r="3" fill="#A855F7" />
-      <circle cx="67" cy="32" r="3" fill="#C084FC" fillOpacity="0.65" />
-      <circle cx="77" cy="32" r="3" fill="#E879F9" fillOpacity="0.5" />
-
-      {/* Abstract code lines */}
-      <rect x="58" y="56" width="54" height="6" rx="3" fill="#A855F7" fillOpacity="0.7" />
-      <rect x="118" y="56" width="38" height="6" rx="3" fill="#E879F9" fillOpacity="0.45" />
-      <rect x="70" y="70" width="84" height="6" rx="3" fill="#C084FC" fillOpacity="0.45" />
-      <rect x="70" y="84" width="62" height="6" rx="3" fill="#A855F7" fillOpacity="0.55" />
-      <rect x="58" y="98" width="44" height="6" rx="3" fill="#C084FC" fillOpacity="0.35" />
-
-      {/* Floating spark nodes */}
-      <circle cx="24" cy="48" r="4" fill="#A855F7" fillOpacity="0.7" />
-      <circle cx="218" cy="38" r="3" fill="#E879F9" fillOpacity="0.7" />
-      <circle cx="214" cy="112" r="4.5" fill="#9333EA" fillOpacity="0.6" />
-      <path d="M26 108l3-7 3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#C084FC" fillOpacity="0.65" />
-      <path d="M188 12l2-4.5 2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z" fill="#E879F9" fillOpacity="0.7" />
-    </svg>
-  );
-}
+const MARQUEE_WORDS = ['HTML', 'PYTHON', 'SQL', 'JAVASCRIPT', 'AI & ML', 'UPCOMING BUILDS'];
 
 export default function Projects() {
   const hasProjects = PROJECTS.length > 0;
 
   return (
-    <section
-      id="projects"
-      className="relative border-y border-purple-500/10 bg-white/40 py-24 dark:border-purple-400/10 dark:bg-[#0B0B12]/70 sm:py-32"
-    >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="projects" className="section-obsidian relative overflow-hidden py-28 sm:py-36">
+      <div className="glow-divider absolute top-0 left-0" aria-hidden="true" />
+
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-14 left-6 select-none font-editorial text-[9rem] font-extrabold leading-none tracking-tighter text-white/[0.025] sm:text-[15rem]"
+      >
+        05
+      </span>
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeader
-          eyebrow="Showcase"
-          title="My Projects"
-          subtitle="A growing space where upcoming web development, Python, and AI/ML projects will live."
+          indexLabel="05"
+          eyebrow="Selected Work"
+          title={
+            <>
+              My Creative Journey{' '}
+              <span className="grad-text">Starts Here</span>
+            </>
+          }
+          subtitle={
+            hasProjects
+              ? 'A curated collection of digital builds and experiments.'
+              : 'Every great portfolio begins with a blank canvas. Real web, Python, and AI/ML projects are being shaped for this space.'
+          }
+          align="center"
         />
 
         {hasProjects ? (
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {PROJECTS.map((project, idx) => (
               <motion.div
                 key={project.id || project.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                transition={{ duration: 0.55, delay: idx * 0.08 }}
               >
                 <ProjectCard project={project} />
               </motion.div>
@@ -92,47 +55,96 @@ export default function Projects() {
           </div>
         ) : (
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-14 max-w-3xl"
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-16"
           >
-            <div className="relative rounded-[2rem] bg-gradient-to-br from-purple-500/35 via-violet-500/15 to-fuchsia-500/35 p-[1.5px]">
-              <div className="relative overflow-hidden rounded-[calc(2rem-1.5px)] bg-white/95 px-6 py-14 text-center backdrop-blur-xl dark:bg-[#0E0E18]/95 sm:px-12 sm:py-16">
+            {/* Futuristic Holographic Showcase Frame */}
+            <div className="relative rounded-[2.25rem] bg-gradient-to-br from-purple-500/45 via-violet-500/20 to-sky-400/45 p-[1.5px] shadow-[0_30px_90px_-30px_rgba(124,58,237,0.45)]">
+              <div className="relative overflow-hidden rounded-[calc(2.25rem-1.5px)] bg-[#060916]/95 px-6 pt-16 pb-12 text-center backdrop-blur-2xl sm:px-14 sm:pt-20 sm:pb-14">
+                {/* Ambient interior glow */}
                 <div
-                  className="pointer-events-none absolute -top-20 left-1/2 -z-0 h-52 w-80 -translate-x-1/2 rounded-full bg-purple-600/15 blur-3xl dark:bg-purple-600/25"
+                  className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[32rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.28)_0%,rgba(56,189,248,0.16)_50%,transparent_72%)] blur-3xl"
                   aria-hidden="true"
                 />
 
-                <div className="relative z-10">
-                  <BuildingIllustration />
+                {/* Minimal sculptural radar/wireframe emblem */}
+                <div className="relative mx-auto mb-9 flex h-24 w-24 items-center justify-center">
+                  <div className="ring-spin absolute inset-0 rounded-full border border-purple-400/45" />
+                  <div className="ring-spin-rev absolute inset-2.5 rounded-full border border-sky-400/40" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-gradient-to-br from-purple-500/30 to-sky-500/25 shadow-[0_0_32px_rgba(168,85,247,0.55)] backdrop-blur-md">
+                    <Sparkles className="h-5 w-5 text-white" />
+                  </div>
+                </div>
 
-                  <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-purple-500/25 bg-purple-500/10 px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-purple-700 dark:border-purple-400/25 dark:text-purple-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-500 dark:bg-fuchsia-400" />
-                    Coming Soon
-                  </span>
+                <p className="relative z-10 font-mono text-[11px] uppercase tracking-[0.28em] text-sky-400">
+                  Upcoming Projects Space
+                </p>
 
-                  <h3 className="mx-auto max-w-lg font-display text-2xl font-bold tracking-tight text-[#111118] dark:text-[#F4F3F8] sm:text-3xl">
-                    Great things are being built! My projects will be showcased here soon.
-                  </h3>
+                <h3 className="relative z-10 mx-auto mt-4 max-w-xl font-editorial text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
+                  Thoughtful ideas are taking shape behind the scenes.
+                </h3>
 
-                  <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-base">
-                    I am currently sharpening my skills in Python, SQL, web development, and AI/ML.
-                    New builds will appear right here as soon as they are completed.
-                  </p>
+                <p className="relative z-10 mx-auto mt-5 max-w-lg text-sm leading-relaxed text-slate-300/80 sm:text-base">
+                  No completed projects are published yet — because I believe in showcasing real,
+                  meaningful work rather than placeholders. Check back soon as I build with HTML,
+                  JavaScript, Python, SQL, and AI/ML.
+                </p>
 
-                  <div className="mt-8">
+                <div className="relative z-10 mt-10 flex justify-center">
+                  <MagneticButton>
                     <a
                       href="#contact"
-                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_-8px_rgba(147,51,234,0.65)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-8px_rgba(168,85,247,0.75)]"
+                      className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#060916] shadow-[0_12px_36px_-10px_rgba(255,255,255,0.45)] transition-all hover:bg-gradient-to-r hover:from-purple-400 hover:to-sky-400 hover:text-[#04060E]"
                     >
-                      <Mail className="h-4 w-4" />
-                      Get in Touch
+                      <span>Start a Conversation</span>
+                      <ArrowUpRight className="h-4 w-4" />
                     </a>
+                  </MagneticButton>
+                </div>
+
+                {/* Subtle Futuristic Marquee Strip Inside Frame */}
+                <div className="relative z-10 mt-14 overflow-hidden border-t border-white/[0.08] pt-6">
+                  <div className="marquee-track font-mono text-xs tracking-[0.28em] text-slate-400/70">
+                    {[...MARQUEE_WORDS, ...MARQUEE_WORDS, ...MARQUEE_WORDS, ...MARQUEE_WORDS].map(
+                      (word, idx) => (
+                        <span key={`${word}-${idx}`} className="mx-6 inline-flex items-center gap-6">
+                          <span>{word}</span>
+                          <span className="h-1 w-1 rounded-full bg-gradient-to-r from-purple-400 to-sky-400" />
+                        </span>
+                      )
+                    )}
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* Quiet Blueprint Preview Slots */}
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {[
+                { num: 'SLOT 01', label: 'Web Experience', meta: 'Planned' },
+                { num: 'SLOT 02', label: 'Python & Data', meta: 'Planned' },
+                { num: 'SLOT 03', label: 'AI / ML Experiment', meta: 'Exploring' },
+              ].map((slot) => (
+                <div
+                  key={slot.num}
+                  className="flex items-center justify-between rounded-2xl border border-dashed border-white/12 bg-white/[0.02] px-5 py-4"
+                >
+                  <div>
+                    <p className="font-mono text-[10px] tracking-[0.2em] text-purple-300/75">
+                      {slot.num}
+                    </p>
+                    <p className="mt-0.5 font-display text-sm font-medium text-slate-200">
+                      {slot.label}
+                    </p>
+                  </div>
+                  <span className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-slate-400">
+                    {slot.meta}
+                  </span>
+                </div>
+              ))}
             </div>
           </motion.div>
         )}

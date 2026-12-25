@@ -1,76 +1,106 @@
 import { motion } from 'framer-motion';
-import { BrainCircuit, Code2, Compass, GraduationCap } from 'lucide-react';
 import SectionHeader from './SectionHeader';
-import { ABOUT_INFO_CARDS, PERSONAL_INFO } from '../data/portfolio';
-
-const ICON_MAP = {
-  graduationCap: GraduationCap,
-  compass: Compass,
-  brainCircuit: BrainCircuit,
-  code2: Code2,
-};
+import TiltCard from './TiltCard';
+import { ABOUT_FACTS, PERSONAL } from '../data/portfolio';
 
 export default function About() {
   return (
-    <section id="about" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="about" className="section-navy relative overflow-hidden py-28 sm:py-36">
+      <div className="glow-divider absolute top-0 left-0" aria-hidden="true" />
+
+      {/* Ghosted editorial background numeral */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-14 right-6 select-none font-editorial text-[9rem] font-extrabold leading-none tracking-tighter text-white/[0.025] sm:text-[15rem]"
+      >
+        02
+      </span>
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeader
-          eyebrow="Introduction"
-          title="About Me"
-          subtitle="A curious learner focused on programming fundamentals, modern web technologies, and the future of Artificial Intelligence."
+          indexLabel="02"
+          eyebrow="About Me"
+          title={
+            <>
+              Driven by curiosity,{' '}
+              <span className="grad-text-vivid">shaped by learning.</span>
+            </>
+          }
         />
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-          {/* Narrative Bio Card */}
+        <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Editorial Intro Column */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-card rounded-3xl p-7 sm:p-9 lg:col-span-7"
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col justify-between lg:col-span-7"
           >
-            <div className="space-y-5 text-base leading-[1.82] text-neutral-600 dark:text-neutral-300/90 sm:text-[1.05rem]">
-              {PERSONAL_INFO.aboutParagraphs.map((para, idx) => (
-                <p
-                  key={idx}
-                  className={
-                    idx === 0
-                      ? 'font-display text-lg font-medium leading-relaxed text-[#111118] dark:text-[#F4F3F8] sm:text-xl'
-                      : ''
-                  }
-                >
-                  {para}
-                </p>
-              ))}
+            <div className="space-y-6">
+              <p className="font-display text-2xl font-medium leading-[1.4] tracking-tight text-white sm:text-[1.75rem]">
+                {PERSONAL.aboutLead}
+              </p>
+
+              <div className="space-y-4 text-base leading-[1.85] text-slate-300/85 sm:text-[1.0625rem]">
+                {PERSONAL.aboutBody.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+
+            {/* Minimal Status Strip */}
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-purple-400/30 bg-purple-500/10 px-4 py-1.5 font-mono text-xs text-purple-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
+                Fresher
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-4 py-1.5 font-mono text-xs text-sky-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                AI &amp; Machine Learning Learner
+              </span>
             </div>
           </motion.div>
 
-          {/* 4 Information Cards */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5">
-            {ABOUT_INFO_CARDS.map((card, idx) => {
-              const Icon = ICON_MAP[card.icon] || GraduationCap;
-              return (
-                <motion.div
-                  key={card.label}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 'some' }}
-                  transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className="glass-card group rounded-3xl p-6 hover:-translate-y-1"
-                >
-                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600/15 to-fuchsia-600/15 text-purple-600 ring-1 ring-purple-500/20 transition-transform duration-300 group-hover:scale-105 dark:text-purple-300 dark:ring-purple-400/25">
-                    <Icon className="h-5 w-5" strokeWidth={1.75} />
+          {/* Luxury Glass Identity Ledger */}
+          <motion.div
+            initial={{ opacity: 0, y: 26 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5"
+          >
+            <TiltCard
+              maxTilt={5}
+              glowColor="rgba(56, 189, 248, 0.2)"
+              className="lux-glass rounded-[2rem] p-7 sm:p-9"
+            >
+              <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
+                <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
+                  Profile Ledger
+                </span>
+                <span className="font-mono text-[11px] text-sky-400">ACTIVE</span>
+              </div>
+
+              <dl className="divide-y divide-white/[0.08]">
+                {ABOUT_FACTS.map((fact) => (
+                  <div key={fact.index} className="flex items-start gap-4 py-4 first:pt-1 last:pb-1">
+                    <span className="mt-1 font-mono text-[11px] text-purple-400">
+                      {fact.index}
+                    </span>
+                    <div>
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                        {fact.label}
+                      </dt>
+                      <dd className="mt-1 font-display text-base font-semibold text-white sm:text-lg">
+                        {fact.value}
+                      </dd>
+                    </div>
                   </div>
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-neutral-500 dark:text-neutral-400">
-                    {card.label}
-                  </p>
-                  <p className="mt-1.5 font-display text-base font-semibold text-[#111118] dark:text-[#F4F3F8]">
-                    {card.value}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
+                ))}
+              </dl>
+            </TiltCard>
+          </motion.div>
         </div>
       </div>
     </section>

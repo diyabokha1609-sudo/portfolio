@@ -1,32 +1,41 @@
-# Diya Vijay Bhai Bokha — Personal Portfolio Website
+# Diya Vijay Bhai Bokha — Futuristic Personal Portfolio
 
-A modern, responsive black-and-purple personal portfolio built with **React**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**. Supports both **Dark Mode** (default) and **Light Mode** with smooth transitions and reduced-motion accessibility.
+An award-inspired, futuristic dark personal portfolio built with **React**, **Vite**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide React**.
+
+## Highlights
+
+- Deep obsidian black (`#030306`) and midnight navy (`#070B1A`) sections with electric purple, violet, and blue gradients
+- Sculptural 3D-inspired floating glass geometry in the Hero (no avatar or photo)
+- Luxury editorial typography (`Syne`, `Space Grotesk`, `Inter`, `JetBrains Mono`)
+- Desktop custom glowing cursor, cinematic preloader curtain, magnetic buttons, 3D tilt spotlight skill cards, scroll-linked laser timeline, and floating scroll-progress back-to-top button
+- Responsive fullscreen editorial mobile menu and full `prefers-reduced-motion` support
 
 ## Project Structure
 
 ```text
 ├── public/
-│   ├── favicon.svg
-│   ├── images/          # Future project screenshots or images
-│   └── resume/          # Place Diya-Bokha-Resume.pdf here to enable download
+│   └── favicon.svg
 ├── src/
 │   ├── components/
+│   │   ├── Preloader.jsx
+│   │   ├── CustomCursor.jsx
+│   │   ├── MagneticButton.jsx
+│   │   ├── TiltCard.jsx
+│   │   ├── FloatingShapes.jsx
 │   │   ├── Navbar.jsx
 │   │   ├── Hero.jsx
 │   │   ├── About.jsx
 │   │   ├── Skills.jsx
-│   │   ├── Education.jsx
+│   │   ├── Journey.jsx
 │   │   ├── Projects.jsx
 │   │   ├── ProjectCard.jsx
-│   │   ├── Interests.jsx
-│   │   ├── Resume.jsx
-│   │   ├── ResumeModal.jsx
 │   │   ├── Contact.jsx
 │   │   ├── Footer.jsx
+│   │   ├── BackToTop.jsx
 │   │   ├── SectionHeader.jsx
 │   │   └── TechIcon.jsx
 │   ├── data/
-│   │   └── portfolio.js # Single file to update personal info, projects & links
+│   │   └── portfolio.js   # Update projects, social links & contact endpoint here
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css
@@ -37,18 +46,30 @@ A modern, responsive black-and-purple personal portfolio built with **React**, *
 
 ## Updating Content
 
-All editable data lives in **`src/data/portfolio.js`**:
+All editable content lives in **`src/data/portfolio.js`**:
 
-1. **Projects**: Add entries to `PROJECTS` using the documented schema — the empty state automatically switches to a responsive `ProjectCard` grid.
-2. **Resume PDF**: Save your resume at `public/resume/Diya-Bokha-Resume.pdf`. The download buttons verify the file automatically before triggering a download.
-3. **Social Links**: Replace the empty `url` strings for GitHub, LinkedIn, and Instagram inside `CONTACT_CONFIG.socials`.
-4. **Contact Form Backend**: Set `CONTACT_CONFIG.formEndpoint` to a POST endpoint (e.g., Formspree or Web3Forms) to send messages directly. Until then, the form validates inputs client-side and offers a pre-filled `mailto:` fallback.
+- **Projects**: Add real project objects to `PROJECTS`. The showcase automatically switches from the upcoming-projects design to a responsive `ProjectCard` grid.
+- **Social Links**: Add real `https://` links inside `CONTACT_CONFIG.socials`. They remain hidden until real URLs are provided.
+- **Contact Form Email Delivery**: Add a POST endpoint (e.g. Formspree or Web3Forms) to `CONTACT_CONFIG.formEndpoint`. Until then, the form validates client-side and opens a pre-filled `mailto:` email link.
 
-## Commands
+## Local Preview
 
 ```bash
 npm install
 npm run dev
+```
+
+Open `http://localhost:5173`.
+
+## Production Build & Publishing
+
+```bash
 npm run build
 npm run preview
 ```
+
+The production bundle is generated in `dist/`. To publish online:
+
+- **Vercel**: Push this folder to GitHub → import repository in [vercel.com](https://vercel.com) → deploy (auto-detects Vite).
+- **Netlify**: Drag and drop the generated `dist/` folder into [app.netlify.com/drop](https://app.netlify.com/drop), or connect your GitHub repo with build command `npm run build` and publish directory `dist`.
+- **Cloudflare Pages**: Connect your GitHub repo with build command `npm run build` and output directory `dist`.
